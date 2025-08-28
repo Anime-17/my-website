@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My First Website</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background-color: #d0e7ff;  /* light blue background */
+  text-align: center;
+  padding: 50px;
+}
+
+h1 {
+  color: #003366; /* dark blue */
+  font-size: 3em;
+  margin-bottom: 0.3em;
+}
+
+p {
+  color: #333;
+  font-size: 18px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #0077cc; /* blue button */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #005fa3; /* darker blue when hovered */
+}
+
+a {
+  display: block;
+  margin-top: 20px;
+  font-size: 18px;
+  color: #0077cc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Website!</h1>
+  <p>This is my very first webpage. I’m learning to code!</p>
+
+  <img src="https://via.placeholder.com/300" alt="Placeholder image" />
+
+  <br />
+
+  <button onclick="alert('Thanks for clicking!')">Click Me!</button>
+
+  <a href="page2.html">Go to Page 2</a><h2>Anime Quiz</h2>
+<form id="quizForm">
+  <p>1. Who is the main character of Naruto?</p>
+  <input type="radio" name="q1" value="wrong" id="q1a"><label for="q1a">Sasuke</label><br>
+  <input type="radio" name="q1" value="correct" id="q1b"><label for="q1b">Naruto Uzumaki</label><br>
+  <input type="radio" name="q1" value="wrong" id="q1c"><label for="q1c">Sakura</label>
+
+  <p>2. In Demon Slayer, what is Tanjiro’s weapon?</p>
+  <input type="radio" name="q2" value="correct" id="q2a"><label for="q2a">Nichirin Blade</label><br>
+  <input type="radio" name="q2" value="wrong" id="q2b"> <label for="q2b">Katana</label><br>
+  <input type="radio" name="q2" value="wrong" id="q2c"><label for="q2c">Bow and Arrow</label>
+
+  <p>3. Which anime features the character Luffy?</p>
+  <input type="radio" name="q3" value="correct" id="q3a"><label for="q3a">One Piece</label><br>
+  <input type="radio" name="q3" value="wrong" id="q3b"><label for="q3b">Dragon Ball</label><br>
+  <input type="radio" name="q3" value="wrong" id="q3c"><label for="q3c">Bleach</label>
+
+  <br>
+  <button type="button" onclick="checkQuiz()">Submit Quiz</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+function checkQuiz() {
+  let score = 0;
+  const form = document.getElementById('quizForm');
+  const answers = ['q1b', 'q2a', 'q3a'];
+
+  answers.forEach(id => {
+    const input = document.getElementById(id);
+    if (input.checked && input.value === 'correct') {
+      score++;
+    }
+  });
+
+  document.getElementById('result').textContent = 'Your score: ' + score + '/3';
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
